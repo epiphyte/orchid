@@ -3,7 +3,6 @@
 // Use of this source code is governed by a MIT-style
 // license that can be found in the LICENSE file.
 // Author: Fernandez-Alcon, Jose
-// e-mail: jose@epiphyte.io
 package orchid
 
 import (
