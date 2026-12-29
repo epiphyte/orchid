@@ -18,12 +18,13 @@ func resetConfigOnCleanup(t *testing.T) {
 }
 
 // tempLogPath returns a path inside a per-test temporary directory and
-// registers configuration reset. The reset is registered before the
-// directory is created so it runs before the directory is removed.
+// registers configuration reset. Cleanups run in reverse order, so register
+// the reset last to close the log before TempDir removes the directory.
 func tempLogPath(t *testing.T, name string) string {
 	t.Helper()
+	dir := t.TempDir()
 	resetConfigOnCleanup(t)
-	return filepath.Join(t.TempDir(), name)
+	return filepath.Join(dir, name)
 }
 
 // captureLogOutput redirects the standard log package into a buffer for the

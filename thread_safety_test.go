@@ -178,10 +178,9 @@ func TestInstanceWriteDuringFileSwap(t *testing.T) {
 }
 
 func TestConfigurationConcurrency(t *testing.T) {
-	resetConfigOnCleanup(t)
+	path := tempLogPath(t, "config_concurrent.log")
 	config := GetConfiguration()
 	config.Reset()
-	path := filepath.Join(t.TempDir(), "config_concurrent.log")
 
 	const numGoroutines = 50
 	var wg sync.WaitGroup
