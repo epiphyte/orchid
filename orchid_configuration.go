@@ -247,9 +247,9 @@ func (c *Configuration) writeLocked(msg logMessage) error {
 	return nil
 }
 
-// Close closes any open file handles and cleans up resources.
-// After calling Close, the configuration can still be used but file logging
-// will be disabled until SetDefaultFile is called again.
+// Close closes the shared log file and disables file logging until
+// [Configuration.SetDefaultFile] or [SetLogFile] opens another file.
+// It preserves the format and color settings.
 func (c *Configuration) Close() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -266,8 +266,9 @@ func (c *Configuration) Close() error {
 	return nil
 }
 
-// Reset resets all configuration values to their defaults and closes any open files.
-// This is primarily useful for testing.
+// Reset closes the shared log file and restores the default configuration.
+// In tests that log to a temporary directory, call t.TempDir before
+// t.Cleanup(config.Reset) so the file is closed before the directory is removed.
 func (c *Configuration) Reset() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
